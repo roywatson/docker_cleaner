@@ -1,0 +1,11 @@
+# Go module vendor directory
+vendor/
+
+# macOS
+.DS_Store
+
+# JetBrains IDE
+.idea/
+
+# Built binary (go build)
+/clean

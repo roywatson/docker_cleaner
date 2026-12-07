@@ -1,0 +1,25 @@
+# Each target is an exact name. Use glob wildcards to match more:
+#   "jobot*"  starts with jobot      "*jobotapi*"  contains jobotapi
+# (* ? and [...] are supported; * does not cross "/".)
+# Containers match on name, volumes on name, and images on repository
+# ("jobotapi") or full tag ("jobotapi:1.2"); only the matching tags are
+# removed. To match images by label instead, use "label:KEY=VALUE" under
+# images (VALUE may be a glob). The whole image is then removed. Note that
+# images inherit labels from the image they are built on.
+# Preview what a run would do with:  clean -dry-run
+# Use a config other than ./clean.yml with:  clean -config path/to/file.yml
+# A real run asks for confirmation; pass -yes to skip it (required in
+# scripts and cron jobs, where there is no terminal to ask).
+containers:
+   - "jobotapi"
+   - "jobotdb"
+images:
+   - "jobotapi"
+   - "jobotdb"
+volumes:
+   - "jobot-db"
+
+# Also remove the image each targeted container was created from, with all
+# its tags, even if no images: target matches it. Off by default, because
+# that may be a shared base image (e.g. postgres) that would be re-pulled.
+# remove_container_images: true
